@@ -5,3 +5,25 @@ data:
   target: litres_per_day
 columns:
   group_column: tower
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp195-water-demand
+  registered_model_name: mp195-water-model
+  alias: champion
+  artifact_path: model
+training:
+  cv_folds: 5
+  export_path: models/model.joblib
+models:
+  - run_name: ridge_alpha_1
+    kind: ridge
+    params: {alpha: 1.0}
+  - run_name: rf_100_depth8
+    kind: random_forest
+    params: {n_estimators: 100, max_depth: 8, min_samples_leaf: 3}
+  - run_name: rf_300_depth12
+    kind: random_forest
+    params: {n_estimators: 300, max_depth: 12, min_samples_leaf: 2}
+  - run_name: gb_150_lr005
+    kind: gradient_boosting
+    params: {n_estimators: 150, learning_rate: 0.05, max_depth: 3}
