@@ -5,3 +5,4 @@ __pycache__/
 mlruns/
 mlartifacts/
 scratch.db
+scratch_predictions.csv
