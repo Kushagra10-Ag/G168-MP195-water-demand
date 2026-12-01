@@ -5,7 +5,6 @@ __pycache__/
 .git/
 *.pyc
 data/
-models/
 predictions/
 reports/
 .env
